@@ -1,0 +1,50 @@
+syntax = "proto3";
+
+package catalog.v1;
+
+option go_package = "mangahub/gen/catalog/v1;catalogv1";
+
+// Manga represents the authoritative catalog metadata owned by CatalogService.
+message Manga {
+  string id = 1;
+  string title = 2;
+  string author = 3;
+  repeated string genres = 4;
+  string status = 5;
+  int32 total_chapters = 6;
+  string description = 7;
+}
+
+message SearchMangaRequest {
+  string query = 1;
+  int32 limit = 2;
+}
+
+message SearchMangaResponse {
+  repeated Manga manga = 1;
+}
+
+message GetMangaRequest {
+  string id = 1;
+}
+
+message GetMangaResponse {
+  Manga manga = 1;
+}
+
+message UpdateChaptersRequest {
+  string id = 1;
+  int32 total_chapters = 2;
+}
+
+message UpdateChaptersResponse {
+  Manga manga = 1;
+  int32 previous_chapters = 2;
+}
+
+// CatalogService provides server-to-server RPC access to the manga catalog SQLite store.
+service CatalogService {
+  rpc SearchManga(SearchMangaRequest) returns (SearchMangaResponse);
+  rpc GetManga(GetMangaRequest) returns (GetMangaResponse);
+  rpc UpdateChapters(UpdateChaptersRequest) returns (UpdateChaptersResponse);
+}
