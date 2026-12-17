@@ -89,3 +89,4 @@ go test -race -count=1 ./...
 - **No offline TCP sync replay:** TCP `progress_updated` events synchronize currently connected peer sessions of the same user; disconnected sessions catch up via `GET /api/library` upon reconnect.
 - **Monotonic chapter release validation:** `UpdateChapters` requires `total_chapters > current total_chapters` so chapter counts never regress.
 - **Single-node in-memory hubs:** TCP session map, UDP subscriber map, and WebSocket room hub live in one backend process memory and are not shared across horizontally scaled backend replicas.
+**video link: https://drive.google.com/file/d/1hyr2KY8lH1dUtsYcKe1SaHJ94beGI7PB/view?usp=sharing**
